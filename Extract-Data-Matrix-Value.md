@@ -24,3 +24,25 @@ Given the value `]d20108470006991541211008199619525610DXB200517220228`
 |best before date|empty string|
 
 # Code in the rule engine
+Related classes:
+* [RuleFunctionExtractDataMatrixValue](https://github.com/dhis2/dhis2-rule-engine/blob/master/src/main/java/org/hisp/dhis/rules/functions/RuleFunctionExtractDataMatrixValue.java
+
+* [GS1 Classes](https://github.com/dhis2/dhis2-rule-engine/tree/master/src/main/java/org/hisp/dhis/rules/gs1)
+
+## GS1Elements.java
+This enumerator lists all GS1 elements:
+
+**GS1 format identifier**
+
+Named GS1_XX_IDENTIFIER with a string value of "]XX". XX denotes the GS1 type. For example "]d2" is the GS1 Data Matrix identifier
+
+**Group separators**
+
+Application identifiers can have a fixed or a variable lenght. In this last case, a variable lenght ai will be preceded by the group separator identifier (FNC1). It has the string value "\u001d" which is the GS unicode character
+
+**Application identifiers (ai)**
+
+All named ai and their respected string value.
+
+Some values will end with a * symbol that means it can be any digint from 0-9 and denotes the number of decimal points the value will have.
+For exampe, the `HEIGHT_M` (height in meter) has the ai value of "313*". Processing `"31325512"` will result in `55.12`.
