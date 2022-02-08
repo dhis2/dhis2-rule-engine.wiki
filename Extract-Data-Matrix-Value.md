@@ -46,3 +46,34 @@ All named ai and their respected string value.
 
 Some values will end with a * symbol that means it can be any digint from 0-9 and denotes the number of decimal points the value will have.
 For exampe, the `HEIGHT_M` (height in meter) has the ai value of "313*". Processing `"31325512"` will result in `55.12`.
+
+This class expose the following utility methods and variables:
+
+* `GS1Identifiers`: List of all GS1 identifiers
+* `fromKey`: Returns the Application Identifier for a given string key (Only GS1 data matrix are supported as explained above)
+* `getApplicationIdenfier`: Returns the leading application identifier form a gs1 value
+
+## GS1Table.java
+
+This class provides two HashMaps with the **GS1 Data Matrix** application identifiers and their length. The variable lenght map values indicates the maximun length of the value.
+
+## GS1ValueFormatter.java
+
+This is an interface with the methods needed to process a GS1 formatted string and extract the individual values.
+
+## GS1BaseValueFormatter.java
+
+Implements the GS1ValueFormatter interface and provides a common code for the `getFormatterFromValue` and the `removeGS1Identifier`.
+
+* `getFormatterFromValue`: Reads the GS1 string value and returs the correct formatter based on the leading GS1 Identifier. For now, only GS1 Data Matrix ("]d2") and GS1 QR Code ("]Q3") are supported. Other GS1 values will require the implementation of its own formatter according to specifications.
+
+*  `removeGS1Identifier` : Removes the leading GS1 Idenfier from the GS1 string value.
+
+## GS1DataMatrixValueFormatter.java
+
+This is the specific formatter in charge of extracting the indivual values. It follows the decode scheme of the GS1 DataMatrix Guideline which consists on the following steps to extract a given application identifier:
+
+1. Initialize the data map where all individual values will be stored.
+1. Remove GS1 Identifier and if the value includes any GS, split the value into any different parts.
+1. For each of these groups (if not empty) we get the leading "Application Identifier" (ai). Then we use the `GS1Table` to get the length linked to the GS1Element of the ai. If the length is null, then it is a variable length value. The value is stored in the data map and handles the next part of the group.
+1. After completing all groups, we return the desired GS1 element from the data map or throw an exception if the value is not available.
