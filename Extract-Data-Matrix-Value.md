@@ -25,7 +25,7 @@ Given the value `]d20108470006991541211008199619525610DXB200517220228`
 
 # Code in the rule engine
 Related classes:
-* [RuleFunctionExtractDataMatrixValue](https://github.com/dhis2/dhis2-rule-engine/blob/master/src/main/java/org/hisp/dhis/rules/functions/RuleFunctionExtractDataMatrixValue.java
+* [RuleFunctionExtractDataMatrixValue](https://github.com/dhis2/dhis2-rule-engine/blob/master/src/main/java/org/hisp/dhis/rules/functions/RuleFunctionExtractDataMatrixValue.java)
 
 * [GS1 Classes](https://github.com/dhis2/dhis2-rule-engine/tree/master/src/main/java/org/hisp/dhis/rules/gs1)
 
