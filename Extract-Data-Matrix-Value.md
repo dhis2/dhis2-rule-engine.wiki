@@ -74,6 +74,40 @@ Implements the GS1ValueFormatter interface and provides a common code for the `g
 This is the specific formatter in charge of extracting the indivual values. It follows the decode scheme of the GS1 DataMatrix Guideline which consists on the following steps to extract a given application identifier:
 
 1. Initialize the data map where all individual values will be stored.
-1. Remove GS1 Identifier and if the value includes any GS, split the value into any different parts.
-1. For each of these groups (if not empty) we get the leading "Application Identifier" (ai). Then we use the `GS1Table` to get the length linked to the GS1Element of the ai. If the length is null, then it is a variable length value. The value is stored in the data map and handles the next part of the group.
-1. After completing all groups, we return the desired GS1 element from the data map or throw an exception if the value is not available.
+
+```java
+dataMap = new HashMap<>();
+```
+
+2. Remove GS1 Identifier and if the value includes any GS, split the value into any different parts.
+
+```java
+String[] gs1Groups = removeGS1Identifier( value ).split( GS1Elements.GS1_GROUP_SEPARATOR.getElement() );
+```
+
+3. For each of these groups (if not empty) we get the leading "Application Identifier" (ai). Then we use the `GS1Table` to get the length linked to the GS1Element of the ai. If the length is null, then it is a variable length value. The value is stored in the data map and handles the next part of the group.
+
+```java
+private void handleGroupData( String gs1Group )
+    {
+        if ( !gs1Group.isEmpty() )
+        {
+            int gs1GroupLength = gs1Group.length();
+            String ai = GS1Elements.getApplicationIdentifier( gs1Group );
+            Integer nextValueLength = GS1Table.aiFixedLengthMap().get( ai );
+            if ( nextValueLength == null )
+                nextValueLength = gs1GroupLength;
+            dataMap.put( ai, gs1Group.substring( 2, nextValueLength ) );
+            handleGroupData( gs1Group.substring( nextValueLength ) );
+        }
+    }
+```
+
+4. After completing all groups, we return the desired GS1 element from the data map or throw an exception if the value is not available.
+
+```java
+if ( dataMap.containsKey( valueToReturn.getElement() ) )
+        {
+            return dataMap.get( valueToReturn.getElement() );
+        }
+```
